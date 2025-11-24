@@ -1,0 +1,5 @@
+# Ignore vscode configuration files
+.vscode
+
+# Ignore mac folder files
+.DS_Store
