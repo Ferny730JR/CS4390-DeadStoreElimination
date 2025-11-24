@@ -1,0 +1,17 @@
+digraph MemorySSA {
+  rankdir=TB;
+  node [shape=box, fontname="Courier"];
+  edge [fontname="Courier", fontsize=10];
+
+  labelloc="t";
+  label="MemorySSA Graph for function: demo";
+
+  node0 [label="MemoryDef\n  store i32 1, ptr %2, align 4", style=filled, fillcolor=lightcoral];
+  node1 [label="MemoryDef\n  store i32 2, ptr %3, align 4", style=filled, fillcolor=lightcoral];
+  node2 [label="MemoryUse\n  %5 = load i32, ptr %4, align 4", style=filled, fillcolor=lightgreen];
+  node3 [label="LiveOnEntry", style=filled, fillcolor=gold];
+
+  node3 -> node0;
+  node0 -> node1;
+  node1 -> node2 [style=dashed];
+}
